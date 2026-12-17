@@ -25,3 +25,8 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 L.circleMarker(p,{radius:11,color:k.getPropertyValue('--bg'),weight:3,fillColor:k.getPropertyValue('--on'),fillOpacity:1}).bindTooltip(document.createTextNode(M.dataset.n).textContent.replace(/[<&]/g,''),{permanent:true,direction:'top',offset:[0,-10]}).addTo(m)};document.head.append(s)};document.head.append(c)};
 'IntersectionObserver'in window?new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'200px'}).observe(M):go()}
 })();
+// 시장 이름으로 찾기(/market/)
+(()=>{const q=document.getElementById('fq');if(!q)return;const r=document.getElementById('fr'),n=document.getElementById('fn'),A=[...document.querySelectorAll('#all li')];
+const go=()=>{const s=q.value.replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');r.replaceChildren();r.hidden=!s;n.textContent='';if(!s)return;
+const k=l=>{const x=l.textContent.replace(/\s/g,'');return x===s?0:x.startsWith(s)?1:x.includes(s)?2:3},v=A.filter(l=>l.dataset.k.includes(s)).sort((a,b)=>k(a)-k(b)),u=document.createElement('ul');u.className='ms';v.slice(0,50).forEach(l=>{const i=document.createElement('li'),a=l.querySelector('a').cloneNode(true),t=document.createElement('span');t.textContent=l.dataset.g;i.append(a,t);u.append(i)});r.append(u);
+n.textContent=v.length?`${v.length}곳을 찾았습니다.${v.length>50?' 50곳까지 보여 드립니다.':''}`:'찾는 시장이 없습니다. 이름을 줄이거나 지역 이름으로 찾아보세요.'};q.oninput=go;q.value=new URLSearchParams(location.search).get('q')||q.value;if(q.value)go()})();
