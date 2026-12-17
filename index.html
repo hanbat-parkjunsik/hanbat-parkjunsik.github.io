@@ -3,175 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한밭대 박준식</title>
-<meta name="description" content="한밭대학교 일반대학원 경영학과 박사수료 박준식의 개인 홈페이지. 연구 분야는 AI와 B2B 마케팅이며, 공공 정보시스템을 개발해 왔습니다.">
+<title>오늘 장 서는 곳 | 전국 전통시장 지도</title>
+<meta name="description" content="오늘 장이 서는 전국의 전통시장과 오일장을 지도에서 찾아보세요. 날짜와 지역을 고르면 그날 장이 서는 곳을 보여 드립니다.">
 <link rel="canonical" href="https://hanbat-parkjunsik.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="한밭대 박준식">
-<meta property="og:description" content="경영학과 박사수료. 연구 분야: AI, B2B 마케팅">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘 장 서는 곳"><meta property="og:description" content="전국 전통시장과 오일장을 날짜별로 보는 지도">
 <meta property="og:url" content="https://hanbat-parkjunsik.github.io/">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b3f8b'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E박%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"박준식","alternateName":"Jun Sik Park","url":"https://hanbat-parkjunsik.github.io/","email":"mailto:30221199@edu.hanbat.ac.kr","jobTitle":"대표이사","worksFor":{"@type":"Organization","name":"주식회사 바라소프트","url":"https://vara.co.kr/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"한밭대학교 창업경영대학원"},{"@type":"CollegeOrUniversity","name":"한남대학교"}],"knowsAbout":["AI","B2B 마케팅","머신러닝"]}
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b8391a'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E장%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="market/lib/leaflet.css">
 <style>
-:root{--bg:#fff;--ink:#14181f;--sub:#56606e;--line:#dde1e7;--accent:#1b3f8b;--band:#f2f5fa;--study:#1b3f8b;--study-ink:#fff;--field:#d3dae6;--field-ink:#14181f;--own:#e0a526;--own-ink:#14181f}
-@media (prefers-color-scheme:dark){:root{--bg:#11141a;--ink:#e9ecf1;--sub:#a3adbb;--line:#2b313b;--accent:#9db8f5;--band:#191e27;--study:#9db8f5;--study-ink:#11141a;--field:#39424f;--field-ink:#e9ecf1;--own:#e0a526;--own-ink:#14181f}}
+:root{--bg:#fff;--ink:#17181c;--sub:#5b616b;--line:#dfe2e7;--soft:#f4f5f7;--on:#b8391a;--on-ink:#fff;--always:#4b6a8c;--link:#1b3f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#eceef1;--sub:#a6adb8;--line:#2e323a;--soft:#1d2026;--on:#ff8b66;--on-ink:#1b0f0a;--always:#8db0d6;--link:#9db8f5}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.w{max-width:960px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
-ul,ol{list-style:none}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;font-size:16px}
-nav a{color:var(--sub);text-decoration:none;padding:4px 0}
-nav a:hover{color:var(--accent);text-decoration:underline}
-header{padding:clamp(40px,8vw,88px) 0 56px}
-h1{font-size:clamp(44px,9vw,76px);line-height:1.1;letter-spacing:-.04em;font-weight:800}
-h1 span{display:block;margin-top:12px;font-size:19px;letter-spacing:0;font-weight:400;color:var(--sub)}
-.lead{margin-top:32px;font-size:clamp(20px,3vw,25px);line-height:1.6;max-width:30em;letter-spacing:-.01em}
-.now{margin-top:24px;color:var(--sub)}
-.band{background:var(--band);padding:40px 0 44px}
-.band h2{font-size:20px;letter-spacing:-.02em}
-.band .w>p{color:var(--sub);margin:4px 0 24px}
-.lane{display:grid;grid-template-columns:52px 1fr;align-items:center;margin-bottom:8px;font-size:15px}
-.trk{position:relative;height:40px}
-.trk b{position:absolute;top:0;left:var(--s);width:var(--l);height:40px;display:flex;align-items:center;padding:0 7px;font-size:13px;font-weight:600;white-space:nowrap;border-radius:3px;border-right:2px solid var(--band);background:var(--field);color:var(--field-ink)}
-.trk b.s{background:var(--study);color:var(--study-ink)}
-.trk b.o{background:var(--own);color:var(--own-ink)}
-.ax{height:22px;border-top:1px solid var(--line);margin-top:12px}
-.ax i{position:absolute;top:6px;left:var(--s);font-style:normal;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-section{padding:72px 0 0}
-section>h2{font-size:30px;letter-spacing:-.03em;line-height:1.3;margin-bottom:28px}
-h3{font-size:21px;line-height:1.5;letter-spacing:-.02em}
-.sub{color:var(--sub)}
-.paper{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 56px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.paper .sub{margin:6px 0 16px;font-size:16px}
-.paper .more{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 20px}
-.paper+.paper{padding-top:40px}
-.gh{margin:44px 0 18px;font-size:19px;color:var(--accent)}
-.rank li{line-height:1.6}
-.rank li{padding:9px 0;border-top:1px solid var(--line)}
-.rank-t{font-weight:600;margin-bottom:10px}
-.row{display:grid;grid-template-columns:190px 1fr;gap:2px 24px;padding:20px 0;border-top:1px solid var(--line)}
-.row:first-child{border-top:0;padding-top:0}
-.row>.d{color:var(--sub);font-variant-numeric:tabular-nums;font-size:16px;line-height:1.95}
-.row h3{font-size:18px}
-.yr{margin:0}
-footer{margin-top:88px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--sub);font-size:15px}
-@media (max-width:860px){
-.in{display:grid;grid-template-columns:44px repeat(3,1fr);gap:0 6px}
-.lane{display:block;margin:0}.lane>span{display:block;height:32px}.yr{order:-1}
-.trk,.ax{height:620px;margin:0;border:0}
-.trk b{left:0;width:100%;top:var(--s);height:var(--l);white-space:normal;align-items:flex-start;padding:7px 8px;line-height:1.4;font-size:14px;border-right:0;border-bottom:2px solid var(--band)}
-.ax i{left:0;top:var(--s);line-height:1}
-}
-@media (max-width:720px){.paper{grid-template-columns:1fr}.row{grid-template-columns:1fr}section{padding-top:56px}section>h2{font-size:26px}}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:400px 1fr;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.top{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+h1{font-size:27px;letter-spacing:-.04em;line-height:1.3}
+#sum{color:var(--sub);margin-top:2px}#sum b{color:var(--on)}
+#days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 10px}
+#days button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 0 7px;cursor:pointer;line-height:1.3;min-height:58px}
+#days span{display:block;font-size:13px;color:var(--sub)}#days b{font-size:20px;font-variant-numeric:tabular-nums}
+#days [aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-ink)}#days [aria-pressed=true] span{color:inherit}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f input,.f select,.f button{height:44px;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+.f button{cursor:pointer}.f button[aria-pressed=true]{border-color:var(--on);color:var(--on);font-weight:600}
+.c{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:15px}.c label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}.c input{width:18px;height:18px;accent-color:var(--on);margin:0}
+#msg{font-size:14px;color:var(--on)}#msg:empty{display:none}
+#list{overflow-y:auto;flex:1;min-height:0}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 20px;cursor:pointer}
+#list button:hover,#list [aria-current=true]{background:var(--soft)}
+#list strong{font-size:17px;letter-spacing:-.01em}#list span{display:block;color:var(--sub);font-size:14px}
+.q{color:var(--on);font-weight:600}
+#list p{padding:28px 20px;color:var(--sub)}
+footer{padding:10px 20px;border-top:1px solid var(--line);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 16px}
+#map{background:var(--soft);z-index:0}
+.leaflet-container{font:inherit}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:16px 18px;font-size:15px;line-height:1.6;width:250px!important}.leaflet-popup-content h2{font-size:19px;letter-spacing:-.02em;line-height:1.35;padding-right:12px}
+.leaflet-popup-content dl{display:grid;grid-template-columns:44px 1fr;gap:3px 10px;margin:8px 0 12px}.leaflet-popup-content dt{color:var(--sub)}.leaflet-popup-content dd{margin:0}
+.leaflet-popup-content a{margin-right:14px;color:var(--link)}
+@media (max-width:820px){body{height:auto;display:block}#side{display:contents}.top{padding:16px 16px 12px}#map{height:58vh;min-height:340px}#list{overflow:visible}#list button{padding:12px 16px}footer{padding:14px 16px 28px}#days b{font-size:19px}
+body{display:flex;flex-direction:column}.top{order:0}#map{order:1}#list{order:2;flex:none}footer{order:3}}
 </style>
 </head>
 <body>
-<div class="w">
-<nav aria-label="페이지 안"><a href="#research">연구</a><a href="#career">경력</a><a href="#education">학력</a><a href="#awards">수상·자격</a><a href="#contact">연락처</a></nav>
-<header>
-<h1>박준식<span lang="en">Jun Sik Park</span></h1>
-<p class="lead">머신러닝으로 창업과 소비를 예측하는 연구를 해 왔고, AI와 B2B 마케팅을 연구합니다. 공공기관의 정보시스템을 만들어 온 개발자이기도 합니다.</p>
-<p class="now">한밭대학교 일반대학원 경영학과 박사수료<br><a href="https://vara.co.kr/">주식회사 바라소프트</a> 대표이사</p>
-</header>
+<div id="side">
+<div class="top">
+<h1 id="ttl">오늘 장 서는 곳</h1>
+<p id="sum" aria-live="polite">시장 정보를 불러오고 있습니다.</p>
+<div id="days" role="group" aria-label="날짜 고르기"></div>
+<div class="f">
+<input id="date" type="date" aria-label="다른 날짜">
+<select id="sido" aria-label="지역"><option value="">전국</option></select>
+<input id="q" type="search" placeholder="시장·지역 이름" aria-label="시장이나 지역 이름으로 찾기" autocomplete="off">
+<button id="near" type="button" aria-pressed="false">내 주변부터</button>
 </div>
-
-<div class="band"><div class="w">
-<h2>일하면서 공부한 시간</h2>
-<p>개발 현장에서 일하며 석사와 박사과정을 마쳤습니다.</p>
-<div class="tl" role="img" aria-label="2011년부터 2026년까지의 연표. 현장에서는 법원, 조달·공정거래, 관세·연구개발, 공공·댐, 제조 데이터 순으로 일했고, 2018년부터 2022년까지 석사, 2022년부터 2024년까지 박사과정을 함께 했으며, 2024년에 바라소프트를 세웠습니다."><div class="in">
-<div class="lane"><span>학업</span><div class="trk"><b class="s" style="--s:44.79%;--l:25%">석사 빅데이터<wbr>비즈니스</b><b class="s" style="--s:69.79%;--l:12.5%">박사과정</b></div></div>
-<div class="lane"><span>현장</span><div class="trk"><b style="--s:3.65%;--l:24.48%">법원 시스템</b><b style="--s:28.13%;--l:29.69%">조달·공정거래 시스템</b><b style="--s:57.81%;--l:20.31%">관세·연구개발</b><b style="--s:78.13%;--l:10.42%">공공·댐</b><b style="--s:89.58%;--l:10.42%">제조 데이터</b></div></div>
-<div class="lane"><span>창업</span><div class="trk"><b class="o" style="--s:82.81%;--l:17.19%">바라소프트</b></div></div>
-<div class="lane yr"><span></span><div class="trk ax"><i style="--s:0%">2011</i><i style="--s:18.75%">2014</i><i style="--s:37.5%">2017</i><i style="--s:56.25%">2020</i><i style="--s:75%">2023</i><i style="--s:93.75%">2026</i></div></div>
-</div></div>
-</div></div>
-
-<main class="w">
-<section id="research">
-<h2>연구</h2>
-<div class="paper">
-<div>
-<h3>머신러닝을 이용한 소상공인 창업기업의 폐업 예측모형개발: 도소매산업을 중심으로</h3>
-<p class="sub"><strong>박준식</strong>, 최진, 이성호 (2023). 한국창업학회지, 18(1), 31–56. KCI 등재</p>
-<p>「2019년 기준 소상공인 실태조사」로 도소매업 소상공인의 폐업 가능성을 예측했습니다. 여러 머신러닝 알고리즘을 비교해 랜덤포레스트를 최종 모형으로 골랐고, 정확도는 93.06%, AUC는 0.98이었습니다.</p>
-<p class="more"><a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002940552">KCI에서 보기</a> <a href="https://doi.org/10.24878/tkes.2023.18.1.31">DOI</a></p>
+<div class="c"><label><input id="park" type="checkbox">주차장 있음</label><label><input id="alw" type="checkbox">매일 여는 시장도 보기</label></div>
+<p id="msg" role="status"></p>
 </div>
-<div>
-<p class="rank-t">폐업 가능성에 영향을 준 주요 요인</p>
-<ul class="rank"><li>정부 지원 경험</li><li>같은 업종의 경쟁 심화</li><li>영업이익</li><li>총 창업 비용</li><li>연간 매출액</li><li>임차료</li></ul>
+<ul id="list" aria-label="시장 목록"></ul>
+<footer><a href="profile/">만든 사람</a><a href="market/about/">지역별 현황·자료 안내</a></footer>
 </div>
-</div>
-<div class="paper">
-<div>
-<h3>머신러닝 기반의 OTT 플랫폼 서비스 이용 예측모형 개발과 결정요인 탐색</h3>
-<p class="sub">최진, <strong>박준식</strong>, 이성호 (2023). 기업경영연구, 30(1), 139–162. KCI 등재</p>
-<p>「2019~2021 방송매체 이용행태 조사」로 소비자의 OTT 서비스 이용을 예측하고, 국내 사업자의 마케팅 전략을 제시했습니다. 최종 모형인 랜덤포레스트의 정확도는 84.05%, AUC는 0.92였습니다.</p>
-<p class="more"><a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002939862">KCI에서 보기</a> <a href="https://doi.org/10.21052/kcmr.2023.30.1.139">DOI</a></p>
-</div>
-<div>
-<p class="rank-t">OTT 이용에 영향을 준 주요 요인</p>
-<ul class="rank"><li>스마트폰 동영상·음성 콘텐츠 기능을 중요하게 여기는 정도</li><li>일주일간 스마트폰 이용 시간(음성통화 제외)</li><li>연령</li></ul>
-</div>
-</div>
-<h3 class="gh">학위논문</h3>
-<div>
-<div class="row"><p class="d">2022</p><div><h3>랜덤포레스트를 활용한 소상공인 사업 지속가능성 예측모형 개발연구</h3><p class="sub">석사학위논문, 한밭대학교 창업경영대학원</p><p><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=DIKO0016045728">ScienceON에서 보기</a></p></div></div>
-</div>
-<h3 class="gh">학술대회 발표</h3>
-<div>
-<div class="row"><p class="d">2022.10</p><div><h3>머신러닝을 활용한 OTT플랫폼 이용 예측모형개발</h3><p class="sub">최진, 박준식, 이성호. 한국유통학회 학술대회 발표논문집, 221–224</p><p><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11213151">DBpia에서 보기</a></p></div></div>
-<div class="row"><p class="d">2022.08</p><div><h3>머신러닝을 이용한 소상공인 창업기업의 폐업 예측모형개발: 도소매산업을 중심으로</h3><p class="sub">이성호, 박준식. 한국유통학회 학술대회 발표논문집, 31–40</p><p><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11213276">DBpia에서 보기</a></p></div></div>
-</div>
-</section>
-
-<section id="career">
-<h2>경력</h2>
-<div>
-<div class="row"><p class="d">2024.04 – 현재</p><div><h3>주식회사 바라소프트 대표이사</h3><p>IT 서비스 관리(ITSM)를 비롯한 업무용 소프트웨어를 개발합니다.</p></div></div>
-<div class="row"><p class="d">2025.05 – 현재</p><div><h3>제조 분야 데이터 시스템 설계·개발</h3><p>엣지 장비의 이상 판정 환경, 대용량 측정 데이터의 시각화와 실시간 동기화를 맡았습니다.</p></div></div>
-<div class="row"><p class="d">2024.07 – 2025.02</p><div><h3>한국수자원공사 스마트 댐 안전관리 플랫폼</h3><p>개발 PL. 댐 계측 데이터의 이상 패턴을 AI로 분석하는 기능을 개발했습니다.</p></div></div>
-<div class="row"><p class="d">2024.02 – 2024.06</p><div><h3>관세청 북마케도니아 위험관리 시스템 구축</h3><p>애플리케이션 아키텍트(AA). 두 달간 현지에서 분석과 설계를 했습니다.</p></div></div>
-<div class="row"><p class="d">2023.07 – 2023.12</p><div><h3>국민권익위원회 권익행정정보시스템</h3><p>애플리케이션·데이터 아키텍트(AA·DA)</p></div></div>
-<div class="row"><p class="d">2021.01 – 2023.06</p><div><h3>인포비정보기술 응용팀 PL</h3><p>초음파 센서로 배관 누출을 찾는 연구개발특구 과제의 개발을 총괄했고, 관세청 내부정보시스템 전면개편에 참여했습니다.</p></div></div>
-<div class="row"><p class="d">2020.04 – 2020.12</p><div><h3>관세청 관세행정 통합위험관리 모델 개발</h3><p>개발팀 PL</p></div></div>
-<div class="row"><p class="d">2015.07 – 2020.03</p><div><h3>세림티에스지 책임연구원</h3><p>조달청 나라장터와 모바일 전자입찰, 공정거래위원회 사건처리 시스템, 국민권익위원회 제도개선관리 시스템</p></div></div>
-<div class="row"><p class="d">2011.08 – 2015.06</p><div><h3>디지털플러스시스템 대리</h3><p>대법원 사법업무전산화와 재판사무 시스템 유지관리</p></div></div>
-</div>
-</section>
-
-<section id="education">
-<h2>학력</h2>
-<div>
-<div class="row"><p class="d">2022.03 – 2024.02</p><div><h3>한밭대학교 일반대학원 경영학과</h3><p>마케팅경영, 박사과정 수료</p></div></div>
-<div class="row"><p class="d">2018.03 – 2022.02</p><div><h3>한밭대학교 창업경영대학원</h3><p>빅데이터비즈니스, 석사</p></div></div>
-<div class="row"><p class="d">2003.03 – 2010.02</p><div><h3>한남대학교</h3><p>멀티미디어, 광고홍보(복수전공), 학사</p></div></div>
-</div>
-</section>
-
-<section id="awards">
-<h2>수상·자격</h2>
-<div>
-<div class="row"><p class="d">2024</p><p>한국창업학회 우수논문상 <span class="sub">(소상공인 폐업 예측 논문)</span></p></div>
-<div class="row"><p class="d">2022</p><p>한국유통학회 우수발표논문상 <span class="sub">(OTT 이용 예측 발표)</span></p></div>
-<div class="row"><p class="d">2016</p><p>정보처리기사</p></div>
-<div class="row"><p class="d">2009</p><p>대학생 광고경진대회(KOSAC) 본선 은상</p></div>
-</div>
-</section>
-
-<section id="contact">
-<h2>연락처</h2>
-<p><a href="mailto:30221199@edu.hanbat.ac.kr">30221199@edu.hanbat.ac.kr</a></p>
-</section>
-<footer>박준식의 개인 홈페이지이며, 한밭대학교 공식 페이지가 아닙니다.</footer>
-</main>
+<div id="map" aria-label="전통시장 지도"></div>
+<script src="market/lib/leaflet.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),W='일월화수목금토',DAY=864e5;
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const add=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*DAY).toISOString().slice(0,10);
+const D=s=>({m:+s.slice(5,7),d:+s.slice(8),w:W[new Date(s+'T00:00Z').getUTCDay()]});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let all=[],items=[],day=today(),me=null,marks=new Map(),cur=null;
+const map=L.map('map',{preferCanvas:true,zoomControl:false,minZoom:6}).setView([36.1,127.9],7);
+L.control.zoom({position:'topright',zoomInTitle:'확대',zoomOutTitle:'축소'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+// 장날이면 1, 31일처럼 확실하지 않으면 2, 매일 여는 시장은 3, 아니면 0
+const st=m=>{const d=+day.slice(8);if(m.d.includes(d%10))return d===31?2:1;return m.p||!m.d.length?3:0};
+const cyc=m=>m.d.length?m.d.map(n=>n||10).sort((a,b)=>a-b).join('·')+'일'+(m.p?', 매일 여는 가게도 있음':''):'매일';
+const km=m=>me&&m.y?Math.hypot((m.y-me[0])*111,(m.x-me[1])*111*Math.cos(me[0]*Math.PI/180)):1e9;
+function pop(m){const s=st(m),n=encodeURIComponent(m.n.replace(/,/g,' ')),q=encodeURIComponent(m.g+' '+m.n);
+return `<h2>${esc(m.n)}</h2>${s===2?'<div class="q">31일은 장이 서는지 확인이 필요합니다</div>':''}<dl><dt>장날</dt><dd>${cyc(m)}</dd><dt>주소</dt><dd>${esc(m.a)}</dd>${m.c?`<dt>점포</dt><dd>${m.c.toLocaleString()}곳</dd>`:''}<dt>품목</dt><dd>${m.t.map(i=>items[i]).join(', ')||'자료 없음'}</dd><dt>편의</dt><dd>주차장 ${m.k?'있음':'없음'}, 화장실 ${m.w?'있음':'없음'}</dd></dl>${m.y?`<a href="https://map.kakao.com/link/to/${n},${m.y},${m.x}" target="_blank" rel="noopener">길찾기</a>`:''}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵에서 검색</a>`}
+function pick(m,btn){document.querySelectorAll('#list [aria-current]').forEach(e=>e.removeAttribute('aria-current'));btn&&btn.setAttribute('aria-current','true');cur=m;
+if(!m.y){window.open('https://map.kakao.com/link/search/'+encodeURIComponent(m.g+' '+m.n),'_blank','noopener');return}
+if(innerWidth<=820)$('map').scrollIntoView({block:'start'});map.setView([m.y,m.x],Math.max(map.getZoom(),13));marks.get(m).openPopup()}
+function days(){const t=today();$('days').innerHTML='';for(let i=0;i<5;i++){const s=add(t,i),o=D(s),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s===day);b.innerHTML=`<span>${['오늘','내일','모레'][i]||o.w+'요일'}</span><b>${o.d}</b>`;b.setAttribute('aria-label',`${o.m}월 ${o.d}일 ${o.w}요일`);b.onclick=()=>{day=s;draw()};$('days').append(b)}$('date').value=day}
+function draw(fit){days();const o=D(day),t=today(),sd=$('sido').value,q=$('q').value.trim().replace(/\s+/g,''),pk=$('park').checked,al=$('alw').checked;
+$('ttl').textContent=(day===t?'오늘':day===add(t,1)?'내일':`${o.m}월 ${o.d}일`)+' 장 서는 곳';
+let v=all.filter(m=>{const s=st(m);return s&&(al||s<3)&&(!sd||m.s===sd)&&(!pk||m.k)&&(!q||(m.n+m.s+m.g+m.a).replace(/\s+/g,'').includes(q))});
+const n=v.filter(m=>st(m)<3).length;
+$('sum').innerHTML=`${o.m}월 ${o.d}일 ${o.w}요일, <b>${n}곳</b>${o.d===31?'(31일은 확인 필요)':''}${al?`과 매일 여는 시장 ${(v.length-n).toLocaleString()}곳`:''}`;
+v.sort((a,b)=>me?km(a)-km(b):(st(a)>2)-(st(b)>2)||b.c-a.c);
+layer.clearLayers();marks.clear();const on=css('--on'),aw=css('--always'),bg=css('--bg');
+[...v].reverse().forEach(m=>{if(!m.y)return;const s=st(m),k=L.circleMarker([m.y,m.x],{radius:s===3?4:6+Math.min(6,Math.sqrt(m.c)/4),color:bg,weight:1.5,fillColor:s===3?aw:on,fillOpacity:s===2?.5:.9}).bindPopup(()=>pop(m),{autoPanPadding:[24,24]}).bindTooltip(esc(m.n));k.addTo(layer);marks.set(m,k)});
+if(me)L.circleMarker(me,{radius:7,color:bg,weight:3,fillColor:css('--link'),fillOpacity:1}).bindTooltip('내 위치').addTo(layer);
+const L1=$('list');L1.innerHTML='';if(!v.length)L1.innerHTML='<li><p>조건에 맞는 시장이 없습니다. 날짜나 지역을 바꿔 보세요.</p></li>';
+const fr=document.createDocumentFragment();v.slice(0,300).forEach(m=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';const s=st(m);b.innerHTML=`<strong>${esc(m.n)}</strong><span>${esc(m.s.replace(/(특별자치도|특별자치시|통합특별시|특별시|광역시)$/,''))} ${esc(m.g)}${me&&m.y?`, ${km(m).toFixed(km(m)<10?1:0)}km`:''}</span><span>${cyc(m)}${m.c?`, 점포 ${m.c.toLocaleString()}곳`:''}${s===2?', <b class="q">31일은 확인 필요</b>':''}${m.y?'':', 지도 위치 없음'}</span>`;b.onclick=()=>pick(m,b);li.append(b);fr.append(li)});L1.append(fr);
+if(v.length>300){const li=document.createElement('li');li.innerHTML=`<p>목록은 300곳까지 보여 드립니다. 지역이나 이름으로 좁혀 보세요.</p>`;L1.append(li)}
+if(fit){const p=v.filter(m=>m.y).map(m=>[m.y,m.x]);if(me){map.setView(me,10)}else if(p.length)map.fitBounds(p,{padding:[30,30],maxZoom:12})}}
+$('date').onchange=e=>{if(e.target.value){day=e.target.value;draw()}};$('sido').onchange=()=>draw(1);$('park').onchange=$('alw').onchange=()=>draw();
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>draw(1),250)};
+$('near').onclick=()=>{const b=$('near');$('msg').textContent='';if(me){me=null;b.setAttribute('aria-pressed','false');return draw(1)}
+if(!navigator.geolocation){$('msg').textContent='이 브라우저에서는 위치를 쓸 수 없습니다. 지역을 골라 주세요.';return}
+$('msg').textContent='위치를 확인하고 있습니다.';navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];$('msg').textContent='';b.setAttribute('aria-pressed','true');draw(1)},()=>{$('msg').textContent='위치를 확인하지 못했습니다. 브라우저에서 위치 사용을 허용하거나 지역을 골라 주세요.'},{timeout:1e4,maximumAge:3e5})};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
+fetch('market/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{all=j.m;items=j.items;[...new Set(all.map(m=>m.s))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(s=>$('sido').add(new Option(s,s)));draw(1)}).catch(()=>{$('sum').textContent='시장 정보를 불러오지 못했습니다. 새로 고침해 주세요.'});
+})();
+</script>
 </body>
 </html>
