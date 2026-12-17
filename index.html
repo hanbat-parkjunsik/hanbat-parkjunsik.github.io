@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전국 전통시장 지도 | 시장별로 많이 찾는 것과 장날</title>
-<meta name="description" content="광장시장은 육회, 죽도시장은 대게. 사람들이 전국 전통시장에서 무엇을 많이 찾는지 지도로 보고, 장날과 주차도 함께 확인하세요.">
+<title>오늘 장 서는 곳 | 전국 전통시장 지도와 시장별 많이 찾는 것</title>
+<meta name="description" content="오늘 장이 서는 전국의 전통시장과 오일장을 날짜별로 지도에서 찾아보세요. 광장시장은 육회, 죽도시장은 대게처럼 시장마다 사람들이 많이 찾는 것도 볼 수 있습니다.">
 <link rel="canonical" href="https://hanbat-parkjunsik.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="시장에서 뭐 찾으세요?"><meta property="og:description" content="시장마다 사람들이 많이 찾는 것을 모은 전국 전통시장 지도">
+<meta property="og:title" content="오늘 장 서는 곳"><meta property="og:description" content="전국 전통시장과 오일장을 날짜별로, 많이 찾는 것별로 보는 지도">
 <meta property="og:url" content="https://hanbat-parkjunsik.github.io/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8321f'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E장%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="market/lib/leaflet.css">
 <style>
-:root{--bg:#fff;--ink:#17181c;--sub:#5b616b;--line:#dfe2e7;--soft:#f1f3f5;--cell:#fff;--sign:#17181c;--sign-ink:#fff;--none:#b3b9c2;--link:#1b3f8b;--c0:#2f8fe8;--c1:#c8321f;--c2:#eba900;--c3:#007850;--c4:#5b3bbf;--c5:#ee85b0}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#eceef1;--sub:#a6adb8;--line:#343943;--soft:#0e1013;--cell:#23272e;--sign:#eceef1;--sign-ink:#14161a;--none:#666d78;--link:#9db8f5;--c0:#4a9ff0;--c1:#c9442c;--c2:#c08f10;--c3:#178a63;--c4:#7a58de;--c5:#d66ba0}
+:root{--bg:#fff;--ink:#17181c;--sub:#5b616b;--line:#dfe2e7;--soft:#f1f3f5;--cell:#fff;--sign:#17181c;--sign-ink:#fff;--none:#b3b9c2;--on:#b8391a;--on-ink:#fff;--always:#4b6a8c;--link:#1b3f8b;--c0:#2f8fe8;--c1:#c8321f;--c2:#eba900;--c3:#007850;--c4:#5b3bbf;--c5:#ee85b0}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#eceef1;--sub:#a6adb8;--line:#343943;--soft:#0e1013;--cell:#23272e;--sign:#eceef1;--sign-ink:#14161a;--none:#666d78;--on:#ff8b66;--on-ink:#1b0f0a;--always:#8db0d6;--link:#9db8f5;--c0:#4a9ff0;--c1:#c9442c;--c2:#c08f10;--c3:#178a63;--c4:#7a58de;--c5:#d66ba0}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;display:grid;grid-template-columns:400px minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -27,6 +27,14 @@ a{color:var(--link);text-underline-offset:3px}
 .top{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
 h1{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.25}
 #sum{color:var(--sub);font-size:15px;margin-top:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.tabs button{height:44px;border:0;background:none;font-weight:600}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#sum b,.q{color:var(--on)}
+#days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+#days button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 0 7px;line-height:1.3;min-height:58px}
+#days span{display:block;font-size:13px;color:var(--sub)}#days b{font-size:20px;font-variant-numeric:tabular-nums}
+#days [aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-ink)}#days [aria-pressed=true] span{color:inherit}
+.c{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:15px}.c label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}.c input{width:18px;height:18px;accent-color:var(--on);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips button{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;white-space:nowrap}
 .chips i{width:12px;height:12px;border-radius:3px;flex:none}
@@ -71,20 +79,23 @@ svg.k path.e{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;p
 #card{position:fixed;z-index:1200;left:0;right:0;bottom:0;width:auto;max-height:66vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:26px}}
 </style>
 </head>
-<body>
+<body class="r">
 <div id="side">
 <div class="top">
-<h1>시장에서 뭐 찾으세요?</h1>
+<div class="tabs" role="group" aria-label="보는 방법"><button id="md" type="button" aria-pressed="true">날짜별 장날</button><button id="mt" type="button" aria-pressed="false">많이 찾는 것</button></div>
+<h1 id="ttl">오늘 장 서는 곳</h1>
 <p id="sum" aria-live="polite">시장 정보를 불러오고 있습니다.</p>
-<div id="cats" class="chips" role="group" aria-label="많이 찾는 것으로 고르기"></div>
+<div id="days" role="group" aria-label="날짜 고르기"></div>
+<div id="cats" class="chips" role="group" aria-label="많이 찾는 것으로 고르기" hidden></div>
 <div id="subs" class="chips" role="group" aria-label="세부 주제" hidden></div>
 <div class="f">
 <input id="q" type="search" placeholder="시장, 지역, 먹거리 이름 (예: 육회)" aria-label="시장이나 지역, 먹거리 이름으로 찾기" autocomplete="off">
-<select id="when" aria-label="장날"><option value="">장날 상관없이</option><option value="0">오늘 장날</option><option value="1">내일 장날</option><option value="d">날짜 고르기</option></select>
+<select id="when" aria-label="장날" hidden><option value="">장날 상관없이</option><option value="0">오늘 장날</option><option value="1">내일 장날</option><option value="d">날짜 고르기</option></select>
 <select id="sido" aria-label="지역"><option value="">전국</option></select>
-<input id="date" type="date" aria-label="장날 날짜" hidden>
+<input id="date" type="date" aria-label="다른 날짜">
 <button id="near" type="button" aria-pressed="false">내 주변부터</button>
 </div>
+<div class="c"><label><input id="park" type="checkbox">주차장 있음</label><label id="al"><input id="alw" type="checkbox">매일 여는 시장도 보기</label></div>
 <p id="msg" role="status"></p>
 </div>
 <ul id="list" aria-label="시장 목록"></ul>
@@ -93,7 +104,7 @@ svg.k path.e{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;p
 <div id="stage">
 <div id="tile" role="img" aria-label="많이 검색하는 시장을 한 칸씩 우리나라 모양으로 놓은 지도. 같은 내용은 시장 목록에 있습니다."></div>
 <div id="real" aria-label="실제 지도"></div>
-<div class="sw" role="group" aria-label="지도 종류"><button id="bt" type="button" aria-pressed="true">시장 칸 지도</button><button id="br" type="button" aria-pressed="false">실제 지도</button></div>
+<div class="sw" role="group" aria-label="지도 종류"><button id="bt" type="button" aria-pressed="false">시장 칸 지도</button><button id="br" type="button" aria-pressed="true">실제 지도</button></div>
 <section id="card" aria-label="시장 정보" hidden></section>
 </div>
 <script src="market/lib/leaflet.js"></script>
@@ -103,7 +114,7 @@ const $=i=>document.getElementById(i),DAY=864e5,N='http://www.w3.org/2000/svg';
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),add=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*DAY).toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const sq=s=>s.replace(/\s+/g,''),short=s=>s.replace(/통합특별시$|특별자치도$|특별자치시$|특별시$|광역시$/,'');
-let all=[],J,cat=null,sub=null,me=null,cur=null,cells=new Map(),marks=new Map(),vis=new Set(),moved=0;
+let mode=location.hash==='#find'?'find':'day',dd=today(),all=[],J,cat=null,sub=null,me=null,cur=null,cells=new Map(),marks=new Map(),vis=new Set(),moved=0;
 const opt={zoomControl:false},zt={position:'topright',zoomInTitle:'확대',zoomOutTitle:'축소'};
 const real=L.map('real',{...opt,preferCanvas:true,minZoom:6}).setView([36.1,127.9],7);L.control.zoom(zt).addTo(real);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(real);
@@ -131,10 +142,13 @@ const box=m=>[[-(m.g0[1]+1)*CH,m.g0[0]*CW],[-m.g0[1]*CH,(m.g0[0]+1)*CW]];
 function fitTile(v){const m=innerWidth<=820;if(v&&v.length&&v.length<g0()){const b=L.latLngBounds(v.flatMap(box));tile.fitBounds(b,{paddingTopLeft:[20,66],paddingBottomRight:[20,20],maxZoom:m?.6:.9})}else tile.fitBounds(B,{paddingTopLeft:[0,m?58:10],paddingBottomRight:[0,m?4:10]})}
 const g0=()=>cells.size;
 const onDay=(m,day)=>m.d.includes(+day.slice(8)%10),cyc=m=>m.d.length?m.d.map(n=>n||10).sort((a,b)=>a-b).join('·')+'일'+(m.p?', 매일 여는 가게도 있음':''):m.dq?'자료에는 매일':'매일';
-const day=()=>{const w=$('when').value;return w===''?null:w==='d'?$('date').value||today():add(today(),+w)};
+const W7='일월화수목금토',D3=s=>({m:+s.slice(5,7),d:+s.slice(8),w:W7[new Date(s+'T00:00Z').getUTCDay()]});
+// 장날이면 1, 31일처럼 확실하지 않으면 2, 매일 여는 시장은 3, 아니면 0
+const st=m=>{const d=+dd.slice(8);if(m.d.includes(d%10))return d===31?2:1;return m.p||!m.d.length?3:0};
+const day=()=>{if(mode==='day')return dd;const w=$('when').value;return w===''?null:w==='d'?$('date').value||today():add(today(),+w)};
 const km=m=>me&&m.y?Math.hypot((m.y-me[0])*111,(m.x-me[1])*111*Math.cos(me[0]*Math.PI/180)):1e9;
 const tw=(m,f)=>(m.q||[]).filter(t=>f(J.w[t[0]],t[0])),what=m=>tw(m,w=>w[1]<6).slice(0,4).map(t=>J.w[t[0]][0]).join(', ');
-const score=m=>sub!=null?(tw(m,(w,i)=>i===sub)[0]||[0,0,0])[2]:cat!=null?Math.max(0,...tw(m,w=>w[1]===cat).map(t=>t[2])):0;
+const score=m=>mode==='day'?0:sub!=null?(tw(m,(w,i)=>i===sub)[0]||[0,0,0])[2]:cat!=null?Math.max(0,...tw(m,w=>w[1]===cat).map(t=>t[2])):0;
 function card(m){const c=$('card');if(!m){c.hidden=true;return}
 const o=m.same!=null?all[m.same]:m,url=t=>'https://search.naver.com/search.naver?query='+encodeURIComponent(o.u+' '+t),row=t=>{const w=J.w[t[0]];return `<li><a href="${url(w[2])}" target="_blank" rel="noopener"><span>${esc(w[0])}</span><b style="width:${t[1]}%;background:var(${w[1]<6?'--c'+w[1]:'--none'})"></b></a></li>`};
 const a=tw(o,w=>w[1]<7).slice(0,7),b=tw(o,w=>w[1]===7).slice(0,4),n=encodeURIComponent(m.n.replace(/,/g,' '));
@@ -147,23 +161,27 @@ function chips(){const b=(h,on,f,s)=>{const e=document.createElement('button');e
 const c=$('cats'),s=$('subs');c.innerHTML=s.innerHTML='';b('전체',cat==null,()=>{cat=sub=null;draw(1)},c);
 J.cat.forEach((n,i)=>b(`<i style="background:var(--c${i})"></i>${esc(n)}`,cat===i,()=>{cat=cat===i?null:i;sub=null;draw(1)},c));
 s.hidden=cat==null;if(cat!=null){const k=J.w.map((w,i)=>[i,all.filter(m=>tw(m,(_,j)=>j===i).length).length,w]).filter(z=>z[2][1]===cat&&z[1]).sort((a,b)=>b[1]-a[1]);k.forEach(([i,n,w])=>b(`${esc(w[0])} ${n}`,sub===i,()=>{sub=sub===i?null:i;draw(1)},s))}}
-function draw(fit){chips();const dy=day(),sd=$('sido').value,q=sq($('q').value.trim());$('date').hidden=$('when').value!=='d';
+function days(){const t=today();$('days').innerHTML='';for(let i=0;i<5;i++){const s=add(t,i),o=D3(s),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s===dd);b.innerHTML=`<span>${['오늘','내일','모레'][i]||o.w+'요일'}</span><b>${o.d}</b>`;b.setAttribute('aria-label',`${o.m}월 ${o.d}일 ${o.w}요일`);b.onclick=()=>{dd=s;draw()};$('days').append(b)}$('date').value=dd}
+function draw(fit){const M=mode==='day';$('days').hidden=$('al').hidden=!M;$('cats').hidden=$('when').hidden=M;$('md').setAttribute('aria-pressed',M);$('mt').setAttribute('aria-pressed',!M);if(M){days();$('subs').hidden=true}else chips();const dy=day(),pk=$('park').checked,al=$('alw').checked,sd=$('sido').value,q=sq($('q').value.trim());$('date').hidden=!M&&$('when').value!=='d';
 const wi=q?J.w.findIndex(w=>sq(w[0])===q||w[2]===q):-1;
-let v=all.filter(m=>(!sd||m.s===sd)&&(!dy||onDay(m,dy))&&(cat==null||score(m)>0)&&(!q||sq(m.n+m.s+m.g+m.a+(m.u||'')).includes(q)||wi>=0&&tw(m,(_,i)=>i===wi).length));
+let v=all.filter(m=>(!sd||m.s===sd)&&(!pk||m.k)&&(M?st(m)&&(al||st(m)<3):(!dy||onDay(m,dy))&&(cat==null||score(m)>0))&&(!q||sq(m.n+m.s+m.g+m.a+(m.u||'')).includes(q)||wi>=0&&tw(m,(_,i)=>i===wi).length));
 const ws=m=>wi>=0?(tw(m,(_,i)=>i===wi)[0]||[0,0,0])[2]:0;
-v.sort((a,b)=>me?km(a)-km(b):ws(b)-ws(a)||score(b)-score(a)||(a.r||9e3)-(b.r||9e3)||b.c-a.c);vis=new Set(v);
+v.sort((a,b)=>me?km(a)-km(b):M?(st(a)>2)-(st(b)>2)||b.c-a.c:ws(b)-ws(a)||score(b)-score(a)||(a.r||9e3)-(b.r||9e3)||b.c-a.c);vis=new Set(v);
 const nm=sub!=null?J.w[sub][0]:cat!=null?J.cat[cat]:wi>=0?J.w[wi][0]:'',D=dy&&`${+dy.slice(5,7)}월 ${+dy.slice(8)}일`;
-$('sum').textContent=nm||dy||sd||q?`${D?D+(dy.endsWith('31')?' 장날(31일은 확인 필요), ':' 장날, '):''}${nm?`${nm} 많이 찾는 `:''}시장 ${v.length.toLocaleString()}곳`:`전국 시장 ${v.length.toLocaleString()}곳, 많이 검색하는 것을 모았습니다.`;
+$('ttl').textContent=M?(dd===today()?'오늘':dd===add(today(),1)?'내일':`${+dd.slice(5,7)}월 ${+dd.slice(8)}일`)+' 장 서는 곳':'시장에서 뭐 찾으세요?';
+if(M){const o=D3(dd),n=v.filter(m=>st(m)<3).length,c=v.filter(m=>m.g0).length;$('sum').innerHTML=`${o.m}월 ${o.d}일 ${o.w}요일, <b>${n}곳</b>${o.d===31?'(31일은 확인 필요)':''}${al?`과 매일 여는 시장 ${(v.length-n).toLocaleString()}곳`:''}${document.body.classList.contains('r')?'':`. 칸 지도에는 많이 검색하는 ${c}곳만 나옵니다`}`}
+else $('sum').textContent=pk||nm||dy||sd||q?`${pk?'주차장 있는 ':''}${D?D+(dy.endsWith('31')?' 장날(31일은 확인 필요), ':' 장날, '):''}${nm?`${nm} 많이 찾는 `:''}시장 ${v.length.toLocaleString()}곳`:`전국 시장 ${v.length.toLocaleString()}곳, 많이 검색하는 것을 모았습니다.`;
 cells.forEach((g,m)=>g.classList.toggle('off',!vis.has(m)));
-layer.clearLayers();marks.clear();const bg=css('--bg');[...v].reverse().forEach(m=>{if(!m.y)return;const k=L.circleMarker([m.y,m.x],{radius:m.r?Math.max(5,13-Math.log2(m.r)):3.5,color:bg,weight:1.2,fillColor:raw(m),fillOpacity:m.r?.92:.6}).bindTooltip(esc(m.n)+(what(m)?'<br>'+esc(what(m)):'')).on('click',()=>pick(m));k.addTo(layer);marks.set(m,k)});
+layer.clearLayers();marks.clear();const bg=css('--bg');[...v].reverse().forEach(m=>{if(!m.y)return;const s=M?st(m):0,k=L.circleMarker([m.y,m.x],M?{radius:s===3?4:6+Math.min(6,Math.sqrt(m.c)/4),color:bg,weight:1.5,fillColor:css(s===3?'--always':'--on'),fillOpacity:s===2?.5:.9}:{radius:m.r?Math.max(5,13-Math.log2(m.r)):3.5,color:bg,weight:1.2,fillColor:raw(m),fillOpacity:m.r?.92:.6}).bindTooltip(esc(m.n)+(what(m)?'<br>'+esc(what(m)):'')).on('click',()=>pick(m));k.addTo(layer);marks.set(m,k)});
 if(me)L.circleMarker(me,{radius:7,color:bg,weight:3,fillColor:css('--link'),fillOpacity:1}).bindTooltip('내 위치').addTo(layer);
-const U=$('list'),fr=document.createDocumentFragment();v.slice(0,200).forEach(m=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.i=all.indexOf(m);b.innerHTML=`<i style="background:${col(m)}"></i><div><strong>${esc(m.n)}</strong><small>${esc(short(m.s))} ${esc(m.g)}</small>${what(m)?`<span>${esc(what(m))}</span>`:''}<em>${m.d.length?'장날 '+cyc(m):m.dq?'장날 확인 필요':'매일 여는 시장'}${me&&m.y?`, ${km(m).toFixed(km(m)<10?1:0)}km`:''}</em></div>`;b.onclick=()=>pick(m,1);li.append(b);fr.append(li)});
-U.replaceChildren(fr);if(!v.length)U.innerHTML='<li><p>조건에 맞는 시장이 없습니다. 주제나 지역을 바꿔 보세요.</p></li>';if(v.length>200)U.insertAdjacentHTML('beforeend','<li><p>목록은 200곳까지 보여 드립니다. 지역이나 이름으로 좁혀 보세요.</p></li>');U.scrollTop=0;
+const U=$('list'),fr=document.createDocumentFragment();v.slice(0,300).forEach(m=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.i=all.indexOf(m);b.innerHTML=`<i style="background:${M?(st(m)===3?'var(--always)':'var(--on)'):col(m)}"></i><div><strong>${esc(m.n)}</strong><small>${esc(short(m.s))} ${esc(m.g)}</small>${what(m)?`<span>${M?'많이 찾는 것: ':''}${esc(what(m))}</span>`:''}<em>${m.d.length?'장날 '+cyc(m):m.dq?'장날 확인 필요':'매일 여는 시장'}${me&&m.y?`, ${km(m).toFixed(km(m)<10?1:0)}km`:''}${M&&m.c?`, 점포 ${m.c.toLocaleString()}곳`:''}${M&&st(m)===2?', <b class="q">31일은 확인 필요</b>':''}${m.y?'':', 지도 위치 없음'}</em></div>`;b.onclick=()=>pick(m,1);li.append(b);fr.append(li)});
+U.replaceChildren(fr);if(!v.length)U.innerHTML='<li><p>조건에 맞는 시장이 없습니다. 주제나 지역을 바꿔 보세요.</p></li>';if(v.length>300)U.insertAdjacentHTML('beforeend','<li><p>목록은 300곳까지 보여 드립니다. 지역이나 이름으로 좁혀 보세요.</p></li>');U.scrollTop=0;
 if(cur&&!vis.has(cur))pick(null);else if(cur)U.querySelector(`[data-i="${all.indexOf(cur)}"]`)?.setAttribute('aria-current','true');
 if(fit){const p=v.filter(m=>m.y).map(m=>[m.y,m.x]);if(me)real.setView(me,10);else if(p.length)real.fitBounds(p,{padding:[30,30],maxZoom:12});fitTile(sd||q?v.filter(m=>m.g0):null)}}
 function view(r){document.body.classList.toggle('r',r);$('br').setAttribute('aria-pressed',r);$('bt').setAttribute('aria-pressed',!r)}
-$('bt').onclick=()=>view(false);$('br').onclick=()=>view(true);
-$('when').onchange=()=>{if($('when').value==='d'&&!$('date').value)$('date').value=today();draw(1)};$('date').onchange=()=>draw(1);$('sido').onchange=()=>draw(1);
+const go=(m,h)=>{mode=m;view(m==='day');if(h)history.replaceState(null,'',m==='find'?'#find':location.pathname);draw(1)};
+$('bt').onclick=()=>{view(false);draw()};$('br').onclick=()=>{view(true);draw()};$('md').onclick=()=>go('day',1);$('mt').onclick=()=>go('find',1);$('park').onchange=$('alw').onchange=()=>draw();
+$('when').onchange=()=>{if($('when').value==='d'&&!$('date').value)$('date').value=today();draw(1)};$('date').onchange=e=>{if(mode==='day'){if(e.target.value){dd=e.target.value;draw()}}else draw(1)};$('sido').onchange=()=>draw(1);
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>draw(1),250)};
 $('near').onclick=()=>{const b=$('near');$('msg').textContent='';if(me){me=null;b.setAttribute('aria-pressed','false');return draw(1)}
 if(!navigator.geolocation){$('msg').textContent='이 브라우저에서는 위치를 쓸 수 없습니다. 지역을 골라 주세요.';return}
@@ -171,7 +189,7 @@ $('msg').textContent='위치를 확인하고 있습니다.';navigator.geolocatio
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
 addEventListener('keydown',e=>{if(e.key==='Escape')pick(null)});
 let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;B&&fitTile()}});
-fetch('market/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{J=j;all=j.m;[...new Set(all.map(m=>m.s))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(s=>$('sido').add(new Option(short(s),s)));drawTile();draw(1)}).catch(e=>{console.error(e);$('sum').textContent='시장 정보를 불러오지 못했습니다. 새로 고침해 주세요.'});
+fetch('market/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{J=j;all=j.m;[...new Set(all.map(m=>m.s))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(s=>$('sido').add(new Option(short(s),s)));drawTile();go(mode)}).catch(e=>{console.error(e);$('sum').textContent='시장 정보를 불러오지 못했습니다. 새로 고침해 주세요.'});
 })();
 </script>
 </body>
