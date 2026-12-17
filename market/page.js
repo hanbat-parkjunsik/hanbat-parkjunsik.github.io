@@ -30,3 +30,5 @@ L.circleMarker(p,{radius:11,color:k.getPropertyValue('--bg'),weight:3,fillColor:
 const go=()=>{const s=q.value.replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');r.replaceChildren();r.hidden=!s;n.textContent='';if(!s)return;
 const k=l=>{const x=l.textContent.replace(/\s/g,'');return x===s?0:x.startsWith(s)?1:x.includes(s)?2:3},v=A.filter(l=>l.dataset.k.includes(s)).sort((a,b)=>k(a)-k(b)),u=document.createElement('ul');u.className='ms';v.slice(0,50).forEach(l=>{const i=document.createElement('li'),a=l.querySelector('a').cloneNode(true),t=document.createElement('span');t.textContent=l.dataset.g;i.append(a,t);u.append(i)});r.append(u);
 n.textContent=v.length?`${v.length}곳을 찾았습니다.${v.length>50?' 50곳까지 보여 드립니다.':''}`:'찾는 시장이 없습니다. 이름을 줄이거나 지역 이름으로 찾아보세요.'};q.oninput=go;q.value=new URLSearchParams(location.search).get('q')||q.value;if(q.value)go()})();
+// 축제: 오늘 기준으로 예정·진행 중·지난 축제 표시
+document.querySelectorAll('[data-e][data-s]').forEach(l=>{const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),e=document.createElement('em');e.className=t>l.dataset.e?'old':'';e.textContent=t<l.dataset.s?'예정':t>l.dataset.e?'지난 축제':'진행 중';l.querySelector('strong').after(e)});
