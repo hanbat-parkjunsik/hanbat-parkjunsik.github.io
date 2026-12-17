@@ -15,19 +15,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8321f'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E장%3C/text%3E%3C/svg%3E">
 <meta property="og:site_name" content="전국 전통시장 지도"><meta property="og:image" content="https://hanbat-parkjunsik.github.io/market/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"전국 전통시장 지도","alternateName":"오늘 장 서는 곳","url":"https://hanbat-parkjunsik.github.io/"}</script>
-<link rel="stylesheet" href="market/lib/leaflet.css">
+<link rel="stylesheet" href="market/lib/leaflet.css"><link rel="stylesheet" href="/market/menu.css">
 <style>
 :root{--bg:#fff;--ink:#17181c;--sub:#5b616b;--line:#dfe2e7;--soft:#f1f3f5;--cell:#fff;--sign:#17181c;--sign-ink:#fff;--none:#b3b9c2;--on:#b8391a;--on-ink:#fff;--always:#4b6a8c;--link:#1b3f8b;--c0:#2f8fe8;--c1:#c8321f;--c2:#eba900;--c3:#007850;--c4:#5b3bbf;--c5:#ee85b0}
 @media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#eceef1;--sub:#a6adb8;--line:#343943;--soft:#0e1013;--cell:#23272e;--sign:#eceef1;--sign-ink:#14161a;--none:#666d78;--on:#ff8b66;--on-ink:#1b0f0a;--always:#8db0d6;--link:#9db8f5;--c0:#4a9ff0;--c1:#c9442c;--c2:#c08f10;--c3:#178a63;--c4:#7a58de;--c5:#d66ba0}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;display:grid;grid-template-columns:400px minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 a{color:var(--link);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 [hidden]{display:none!important}
-#side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.mn{grid-column:1/-1}#side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
 .top{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
 h1{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.25}
 #sum{color:var(--sub);font-size:15px;margin-top:4px}
@@ -90,6 +90,7 @@ svg.k text.rg{font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-linejoi
 </style>
 </head>
 <body class="r">
+<nav class="mn" aria-label="주 메뉴"><a class="br" href="/">전통시장 지도</a><a href="/" aria-current="page">오늘 장날</a><a href="/market/이번-주말-장날/">이번 주말</a><a href="/market/오일장-날짜표/">날짜표</a><a href="/market/">지역별</a></nav>
 <div id="side">
 <div class="top">
 <div class="tabs" role="group" aria-label="보는 방법"><button id="md" type="button" aria-pressed="true">날짜별 장날</button><button id="mt" type="button" aria-pressed="false">많이 찾는 것</button></div>
